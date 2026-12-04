@@ -456,16 +456,16 @@ if(        DB->KeyBES == 0){
   m_Ebeam2  = 0.5*m_CMSene;
 } else if( DB->KeyBES == 1){
   // Gaussian without mapping
-  double E1,E2,sigma1,sigma2,sigma,corho,delE1,delE2,dGauss;
+  double E1,E2,sigma1,sigma2,corho,delE1,delE2,dGauss;
   E1    = m_ParBES[0];
   E2    = m_ParBES[1];
   sigma1= m_ParBES[2]*E1;
   sigma2= m_ParBES[3]*E2;
   corho = m_ParBES[4];
-  sigma = sqrt(sigma1*sigma2);
-  delE1 = 10*sigma*(2*Xarg[iarg]-1.0); iarg++; // range is +-10sigma
-  delE2 = 10*sigma*(2*Xarg[iarg]-1.0); iarg++; // range is +-10sigma
-  Rho *= sqr(20*sigma);  // Jacobian
+  // Use potentially different sampling range for e- and e+ as appropiate for ILC
+  delE1 = 10*sigma1*(2*Xarg[iarg]-1.0); iarg++; // range is +-10sigma1
+  delE2 = 10*sigma2*(2*Xarg[iarg]-1.0); iarg++; // range is +-10sigma2
+  Rho *= (20*sigma1)*(20*sigma2);  // Jacobian
   m_r1 = delE1/E1; // can be negative
   m_r2 = delE2/E2; // can be negative
   m_Ebeam1  = E1+delE1; // =E1*(1+m_r1)

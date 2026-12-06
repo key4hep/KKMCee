@@ -462,10 +462,11 @@ if(        DB->KeyBES == 0){
   sigma1= m_ParBES[2]*E1;
   sigma2= m_ParBES[3]*E2;
   corho = m_ParBES[4];
-  // Use potentially different sampling range for e- and e+ as appropiate for ILC
-  delE1 = 10*sigma1*(2*Xarg[iarg]-1.0); iarg++; // range is +-10sigma1
-  delE2 = 10*sigma2*(2*Xarg[iarg]-1.0); iarg++; // range is +-10sigma2
-  Rho *= (20*sigma1)*(20*sigma2);  // Jacobian
+  delE1 = 2. * Xarg[iarg] - 1.; iarg++; // range is +-1
+  delE2 = 2. * Xarg[iarg] - 1.; iarg++; // range is +-1
+  delE2 = corho * delE1 + sqrt(1. - corho * corho) * delE2; // range is +-1
+  delE1 *= 10. * sigma1; Rho *= 2. * 10. * sigma1 ; // range is +-10sigma1
+  delE2 *= 10. * sigma2; Rho *= 2. * 10. * sigma2 ; // range is +-10sigma2
   m_r1 = delE1/E1; // can be negative
   m_r2 = delE2/E2; // can be negative
   m_Ebeam1  = E1+delE1; // =E1*(1+m_r1)

@@ -464,7 +464,8 @@ if(        DB->KeyBES == 0){
   corho = m_ParBES[4];
   delE1 = 2. * Xarg[iarg] - 1.; iarg++; // range is +-1
   delE2 = 2. * Xarg[iarg] - 1.; iarg++; // range is +-1
-  delE2 = corho * delE1 + sqrt(1. - corho * corho) * delE2; // range is +-1
+  delE2 = corho * delE1 + sqrt(1. - corho * corho) * delE2;
+  delE2 /= fabs(corho) + sqrt(1. - corho * corho); // range is +-1
   delE1 *= 10. * sigma1; Rho *= 2. * 10. * sigma1 ; // range is +-10sigma1
   delE2 *= 10. * sigma2; Rho *= 2. * 10. * sigma2 ; // range is +-10sigma2
   m_r1 = delE1/E1; // can be negative

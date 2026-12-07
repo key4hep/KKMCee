@@ -468,17 +468,16 @@ if(        DB->KeyBES == 0){
   delE2 /= fabs(corho) + sqrt(1. - corho * corho); // range is +-1
   delE1 *= 10. * sigma1; Rho *= 2. * 10. * sigma1 ; // range is +-10sigma1
   delE2 *= 10. * sigma2; Rho *= 2. * 10. * sigma2 ; // range is +-10sigma2
-  m_r1 = delE1/E1; // can be negative
-  m_r2 = delE2/E2; // can be negative
-  m_Ebeam1  = E1+delE1; // =E1*(1+m_r1)
-  m_Ebeam2  = E2+delE2; // =E2*(1+m_r2)
-  //dGauss= BESdist(m_Ebeam1, m_Ebeam2, m_ParBES);
+  m_Ebeam1  = E1 + delE1;
+  m_Ebeam2  = E2 + delE2;
   if (m_UserBESdist) { // using external user provided function
     dGauss = (*m_UserBESdist)(m_Ebeam1, m_Ebeam2, m_ParBES);
   } else { // using "predefined" internal method
     dGauss = BESdist(m_Ebeam1, m_Ebeam2, m_ParBES);
   }// if
   Rho *= dGauss;
+  m_r1 = (m_Ebeam1 - m_ParBES[0]) / m_ParBES[0]; // =delE1/E1 (can be negative)
+  m_r2 = (m_Ebeam2 - m_ParBES[1]) / m_ParBES[1]; // =delE2/E2 (can be negative)
 } else if( DB->KeyBES == 3){
   // Gaussian with mapping
   // mapping of Patrick Janot for 2-dim Gaussian BES with optional correlation
